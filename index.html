@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Math Adventure Land - 3rd Grade Fun!</title>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🌟 Math Adventure Land 🌟</h1>
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('addition')">➕ Addition</button>
+            <button class="nav-btn" onclick="showSection('subtraction')">➖ Subtraction</button>
+            <button class="nav-btn" onclick="showSection('multiplication')">✖️ Multiplication</button>
+            <button class="nav-btn" onclick="showSection('division')">➗ Division</button>
+            <button class="nav-btn" onclick="showSection('quiz')">🎯 Quiz Time</button>
+        </div>
+        <div class="total-score-display">
+            🏆 Total Score: <span id="total-score">0</span> Points! 🌟
+        </div>
+    </div>
+
+
+    <div id="addition" class="section active">
+        <h2>🎈 Addition Adventure 🎈</h2>
+        <div class="score-display">
+            Score: <span id="addition-score">0</span> 🏆
+        </div>
+        <div class="game-area">
+            <div class="problem" id="addition-problem">5 + 3 = ?</div>
+            <div style="text-align: center;">
+                <input type="number" class="answer-input" id="addition-answer" placeholder="?">
+                <button class="check-btn" onclick="checkAnswer('addition')">Check Answer! 🎯</button>
+            </div>
+        </div>
+        <button class="new-problem-btn" onclick="generateProblem('addition')">Next Challenge! 🚀</button>
+    </div>
+    </div>
+
+    <!-- Subtraction Section -->
+    <div id="subtraction" class="section">
+        <h2>🦋 Subtraction Safari 🦋</h2>
+        <div class="score-display">
+            Score: <span id="subtraction-score">0</span> 🏆
+        </div>
+        <div class="game-area">
+            <div class="problem" id="subtraction-problem">8 - 3 = ?</div>
+            <div style="text-align: center;">
+                <input type="number" class="answer-input" id="subtraction-answer" placeholder="?">
+                <button class="check-btn" onclick="checkAnswer('subtraction')">Check Answer! 🎯</button>
+            </div>
+        </div>
+        <button class="new-problem-btn" onclick="generateProblem('subtraction')">Next Challenge! 🚀</button>
+    </div>
+
+    <!-- Multiplication Section -->
+    <div id="multiplication" class="section">
+        <h2>🌈 Multiplication Magic 🌈</h2>
+        <div class="score-display">
+            Score: <span id="multiplication-score">0</span> 🏆
+        </div>
+        <div class="game-area">
+            <div class="problem" id="multiplication-problem">4 × 2 = ?</div>
+            <div style="text-align: center;">
+                <input type="number" class="answer-input" id="multiplication-answer" placeholder="?">
+                <button class="check-btn" onclick="checkAnswer('multiplication')">Check Answer! 🎯</button>
+            </div>
+        </div>
+        <button class="new-problem-btn" onclick="generateProblem('multiplication')">Next Challenge! 🚀</button>
+    </div>
+
+    <!-- Division Section -->
+    <div id="division" class="section">
+        <h2>🐸 Division Discovery 🐸</h2>
+        <div class="score-display">
+            Score: <span id="division-score">0</span> 🏆
+        </div>
+        <div class="game-area">
+            <div class="problem" id="division-problem">12 ÷ 3 = ?</div>
+            <div style="text-align: center;">
+                <input type="number" class="answer-input" id="division-answer" placeholder="?">
+                <button class="check-btn" onclick="checkAnswer('division')">Check Answer! 🎯</button>
+            </div>
+        </div>
+        <button class="new-problem-btn" onclick="generateProblem('division')">Next Challenge! 🚀</button>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz" class="section">
+        <h2>🎯 Super Quiz Challenge 🎯</h2>
+        <div class="score-display">
+            Quiz Score: <span id="quiz-score">0</span> / <span id="quiz-total">0</span> 🌟
+        </div>
+        <div class="game-area">
+            <div class="problem" id="quiz-question">What is 6 + 4?</div>
+            <div class="quiz-options" id="quiz-options">
+                <div class="quiz-option" onclick="selectQuizAnswer(this, true)">10</div>
+                <div class="quiz-option" onclick="selectQuizAnswer(this, false)">8</div>
+                <div class="quiz-option" onclick="selectQuizAnswer(this, false)">12</div>
+                <div class="quiz-option" onclick="selectQuizAnswer(this, false)">9</div>
+            </div>
+        </div>
+        <button class="new-problem-btn" onclick="generateQuizQuestion()">Next Question! 🚀</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
